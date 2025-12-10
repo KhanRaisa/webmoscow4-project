@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги - WebMoscow</title>
+    <!-- Bootstrap для адаптивности -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* Стили для карточек услуг */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .service-card {
+            background: white;
+            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-color: #3498db;
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .service-title {
+            color: #2c3e50;
+            margin-bottom: 0.75rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .service-price {
+            color: #27ae60;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin: 1rem 0;
+            padding: 0;
+        }
+        
+        .service-features li {
+            padding: 0.3rem 0;
+            color: #555;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .service-features li:before {
+            content: "✓";
+            color: #27ae60;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .order-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        
+        .order-btn:hover {
+            background: #2980b9;
+        }
+        
+        .service-badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .popular {
+            border: 2px solid #3498db;
+            position: relative;
+        }
+        
+        .popular:before {
+            content: "ПОПУЛЯРНОЕ";
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        /* Фильтр услуг */
+        .services-filter {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid #3498db;
+            background: white;
+            color: #3498db;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: #3498db;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI+PHBhdGggZD0iTTEyIDJMMiA3bDEwIDUgMTAtNS0xMC01em0wIDE3TDkgMTV2LTRoNnY4bC0zIDJ6Ii8+PC9zdmc+" alt="Логотип">
+                </a>
+                <h1>WebMoscow</h1>
+            </div>
+            <div class="external-links">
+                <a href="https://github.com/vmarshirov/g06u28/tree/main/010_html/060_anchor" target="_blank">Примеры на GitHub</a>
+                <a href="https://developer.mozilla.org/ru/docs/Web/HTML" target="_blank">Документация HTML</a>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container nav-container">
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="section1.html">Списки</a></li>
+                <li><a href="section2.html">Изображения</a></li>
+                <li><a href="section3.html">Галерея</a></li>
+                <li><a href="contact-form.html">Формы</a></li>
+                <li><a href="services.html" class="active">Услуги</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <h1 class="page-title text-center mb-4">Наши услуги</h1>
+        
+        <!-- Фильтр услуг -->
+        <div class="services-filter">
+            <button class="filter-btn active" onclick="filterServices('all')">Все услуги</button>
+            <button class="filter-btn" onclick="filterServices('website')">Разработка сайтов</button>
+            <button class="filter-btn" onclick="filterServices('design')">Дизайн</button>
+            <button class="filter-btn" onclick="filterServices('marketing')">Маркетинг</button>
+            <button class="filter-btn" onclick="filterServices('support')">Поддержка</button>
+        </div>
+        
+        <!-- Контейнер для услуг -->
+        <div class="row g-4" id="servicesContainer">
+            <!-- Карточки будут добавлены через JavaScript -->
+        </div>
+        
+        <!-- Кнопка добавления еще услуг -->
+        <div class="text-center mt-5">
+            <button id="loadMoreBtn" class="btn">Показать еще услуги</button>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2025 WebMoscow. Все права защищены.</p>
+            <div class="footer-links">
+                <a href="index.html">Главная</a>
+                <a href="privacy.html">Политика конфиденциальности</a>
+                <a href="terms.html">Условия использования</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Данные услуг
+        const servicesData = [
+            {
+                id: 1,
+                title: "Лендинг-пейдж",
+                category: "website",
+                description: "Одностраничный сайт для презентации продукта или услуги",
+                price: "от 15 000 ₽",
+                features: ["Адаптивный дизайн", "Форма захвата лидов", "SEO-оптимизация", "Интеграция с CRM", "Срок: 7-10 дней"],
+                popular: true,
+                icon: "🌐"
+            },
+            {
+                id: 2,
+                title: "Корпоративный сайт",
+                category: "website",
+                description: "Многостраничный сайт для компании с полной информацией",
+                price: "от 45 000 ₽",
+                features: ["До 10 страниц", "Админ-панель", "Блог", "Мультиязычность", "Срок: 20-30 дней"],
+                popular: false,
+                icon: "🏢"
+            },
+            {
+                id: 3,
+                title: "Интернет-магазин",
+                category: "website",
+                description: "Полнофункциональный магазин с корзиной и оплатой",
+                price: "от 80 000 ₽",
+                features: ["Каталог товаров", "Корзина покупок", "Онлайн-оплата", "Личный кабинет", "Срок: 30-45 дней"],
+                popular: true,
+                icon: "🛒"
+            },
+            {
+                id: 4,
+                title: "UI/UX Дизайн",
+                category: "design",
+                description: "Проектирование пользовательских интерфейсов",
+                price: "от 25 000 ₽",
+                features: ["Прототипы", "Интерактивный дизайн", "User Research", "Дизайн-система", "Срок: 10-15 дней"],
+                popular: false,
+                icon: "🎨"
+            },
+            {
+                id: 5,
+                title: "Брендинг",
+                category: "design",
+                description: "Разработка фирменного стиля компании",
+                price: "от 35 000 ₽",
+                features: ["Логотип", "Цветовая палитра", "Фирменные шрифты", "Брендбук", "Срок: 15-20 дней"],
+                popular: false,
+                icon: "✨"
+            },
+            {
+                id: 6,
+                title: "SEO-оптимизация",
+                category: "marketing",
+                description: "Продвижение сайта в поисковых системах",
+                price: "от 10 000 ₽/мес",
+                features: ["Аудит сайта", "Ключевые слова", "Технический SEO", "Аналитика", "Ежемесячный отчет"],
+                popular: true,
+                icon: "🔍"
+            },
+            {
+                id: 7,
+                title: "Контекстная реклама",
+                category: "marketing",
+                description: "Настройка и ведение рекламных кампаний",
+                price: "от 15 000 ₽/мес",
+                features: ["Яндекс.Директ", "Google Ads", "Аналитика ROI", "А/Б тестирование", "Еженедельные отчеты"],
+                popular: false,
+                icon: "📈"
+            },
+            {
+                id: 8,
+                title: "Техническая поддержка",
+                category: "support",
+                description: "Обслуживание и поддержка сайта",
+                price: "от 5 000 ₽/мес",
+                features: ["Обновления", "Резервное копирование", "Мониторинг", "Консультации", "24/7 поддержка"],
+                popular: false,
+                icon: "🔧"
+            },
+            {
+                id: 9,
+                title: "Мобильное приложение",
+                category: "website",
+                description: "Кроссплатформенное приложение на React Native",
+                price: "от 120 000 ₽",
+                features: ["iOS и Android", "Push-уведомления", "Офлайн-режим", "Интеграция с API", "Срок: 45-60 дней"],
+                popular: true,
+                icon: "📱"
+            },
+            {
+                id: 10,
+                title: "SMM продвижение",
+                category: "marketing",
+                description: "Продвижение в социальных сетях",
+                price: "от 20 000 ₽/мес",
+                features: ["Контент-план", "Таргетированная реклама", "Комьюнити менеджмент", "Аналитика", "Еженедельные посты"],
+                popular: false,
+                icon: "💬"
+            },
+            {
+                id: 11,
+                title: "Веб-аналитика",
+                category: "marketing",
+                description: "Настройка систем аналитики и отчетности",
+                price: "от 8 000 ₽",
+                features: ["Google Analytics", "Яндекс.Метрика", "Дашборды", "Конверсии", "Персонализация"],
+                popular: false,
+                icon: "📊"
+            },
+            {
+                id: 12,
+                title: "Хостинг и домены",
+                category: "support",
+                description: "Полное обслуживание хостинга и доменных имен",
+                price: "от 1 500 ₽/мес",
+                features: ["Высокая скорость", "SSL сертификат", "Защита от DDoS", "Техподдержка", "Резервные копии"],
+                popular: false,
+                icon: "🖥️"
+            }
+        ];
+
+        let currentServices = 6;
+        let currentFilter = 'all';
+
+        function displayServices() {
+            const container = document.getElementById('servicesContainer');
+            container.innerHTML = '';
+            
+            const filteredServices = currentFilter === 'all' 
+                ? servicesData 
+                : servicesData.filter(service => service.category === currentFilter);
+            
+            const servicesToShow = filteredServices.slice(0, currentServices);
+            
+            servicesToShow.forEach(service => {
+                const col = document.createElement('div');
+                col.className = 'col-12 col-md-6 col-lg-4';
+                
+                const card = document.createElement('div');
+                card.className = `service-card ${service.popular ? 'popular' : ''}`;
+                card.setAttribute('data-category', service.category);
+                
+                card.innerHTML = `
+                    <div class="service-icon">${service.icon}</div>
+                    <h3 class="service-title">
+                        ${service.title}
+                        ${service.popular ? '<span class="service-badge">HOT</span>' : ''}
+                    </h3>
+                    <p>${service.description}</p>
+                    <div class="service-price">${service.price}</div>
+                    <ul class="service-features">
+                        ${service.features.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                    <button class="order-btn" onclick="orderService(${service.id})">
+                        Заказать услугу
+                    </button>
+                `;
+                
+                col.appendChild(card);
+                container.appendChild(col);
+            });
+            
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            if (currentServices >= filteredServices.length) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'inline-block';
+            }
+        }
+
+        function filterServices(category) {
+            currentFilter = category;
+            currentServices = 6;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            displayServices();
+        }
+
+        function orderService(serviceId) {
+            const service = servicesData.find(s => s.id === serviceId);
+            if (service) {
+                alert(`Вы выбрали услугу: "${service.title}"\nЦена: ${service.price}\n\nВы будете перенаправлены в форму заказа.`);
+                window.location.href = `contact-form.html?service=${encodeURIComponent(service.title)}&price=${encodeURIComponent(service.price)}`;
+            }
+        }
+
+        document.getElementById('loadMoreBtn').addEventListener('click', function() {
+            const filteredServices = currentFilter === 'all' 
+                ? servicesData 
+                : servicesData.filter(service => service.category === currentFilter);
+            
+            if (currentServices < filteredServices.length) {
+                currentServices = Math.min(currentServices + 3, filteredServices.length);
+                displayServices();
+                
+                window.scrollTo({
+                    top: document.documentElement.scrollHeight - 300,
+                    behavior: 'smooth'
+                });
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            displayServices();
+        });
+    </script>
+</body>
+</html>
